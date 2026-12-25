@@ -255,6 +255,9 @@
       color: var(--text-sub);
       font-weight: 600;
     }
+    .work-date.is-upcoming {
+      color: var(--accent-sub);
+    }
     .link-hint {
       font-size: 0.84rem;
       color: var(--accent);
@@ -490,6 +493,29 @@
       .replace(/'/g, '&#39;');
   }
 
+  // 日付を「販売開始」／未来日付なら「販売開始予定」に自動変換
+  function formatReleaseDate(dateStr) {
+    const trimmed = (dateStr || '').trim();
+    if (!trimmed) return { text: '', isUpcoming: false };
+
+    const normalized = trimmed.replace(/\//g, '-');
+    const parsed = new Date(normalized);
+
+    if (isNaN(parsed.getTime())) {
+      return { text: trimmed, isUpcoming: false };
+    }
+
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const releaseDay = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+    const isUpcoming = releaseDay > today;
+
+    return {
+      text: `${trimmed} ${isUpcoming ? '販売開始予定' : '販売開始'}`,
+      isUpcoming
+    };
+  }
+
   async function loadWorks() {
     const grid = document.getElementById('worksGrid');
     const countEl = document.getElementById('worksCount');
@@ -532,20 +558,23 @@
         return;
       }
 
-      grid.innerHTML = items.map(item => `
-        <a class="work-card" href="${escapeHTML(item.url)}" target="_blank" rel="noopener">
-          <div class="thumb-wrapper">
-            <img class="thumb-img" src="${escapeHTML(item.thumb)}" alt="${escapeHTML(item.title)}" loading="lazy">
-          </div>
-          <div class="card-body">
-            <h3 class="work-title">${escapeHTML(item.title)}</h3>
-            <div class="work-info">
-              ${item.date ? `<span class="work-date">${escapeHTML(item.date)}</span>` : ''}
-              <span class="link-hint">詳細を見る ↗</span>
+      grid.innerHTML = items.map(item => {
+        const release = formatReleaseDate(item.date);
+        return `
+          <a class="work-card" href="${escapeHTML(item.url)}" target="_blank" rel="noopener">
+            <div class="thumb-wrapper">
+              <img class="thumb-img" src="${escapeHTML(item.thumb)}" alt="${escapeHTML(item.title)}" loading="lazy">
             </div>
-          </div>
-        </a>
-      `).join('');
+            <div class="card-body">
+              <h3 class="work-title">${escapeHTML(item.title)}</h3>
+              <div class="work-info">
+                ${release.text ? `<span class="work-date${release.isUpcoming ? ' is-upcoming' : ''}">${escapeHTML(release.text)}</span>` : ''}
+                <span class="link-hint">詳細を見る ↗</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
     } catch (err) {
       console.error(err);
       countEl.textContent = '読み込みエラー';
