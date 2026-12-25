@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>料金表・お見積もり | 真白よぞら</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --accent: #3b4b75;
+      --accent-hover: #2c3859;
+      --border: #e2e8f0;
+      --badge-bg: #eef2ff;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--accent); }
+    .container {
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .lead {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 10px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      width: 38%;
+      color: var(--accent);
+    }
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+    .discount-box {
+      background: var(--badge-bg);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .discount-box h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .discount-box p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    /* シミュレーター用 */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-sizing: border-box;
+      background: #fff;
+    }
+    .result-box {
+      background: #f1f5f9;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .result-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .result-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+    .result-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 24px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      margin-left: 8px;
+    }
+    .btn-outline:hover {
+      background: var(--badge-bg);
+    }
+    .copy-msg {
+      display: none;
+      color: #16a34a;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">ホーム</a>
+    <a href="price.html">料金・お見積もり</a>
+    <a href="terms.html">利用規約</a>
+    <a href="contact.html">ご依頼</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>料金表・お見積もり</h1>
+  <p class="lead">音声作品・ASMRシナリオ執筆の料金目安と自動計算ツールです。</p>
+
+  <!-- 料金表 -->
+  <div class="card">
+    <h2>基本料金</h2>
+    <table>
+      <tr>
+        <th>通常シナリオ（キャラ1名）</th>
+        <td><strong>1文字 3円（外税）</strong></td>
+      </tr>
+      <tr>
+        <th>複数キャラシナリオ（2名〜）</th>
+        <td><strong>1文字 4円（外税）</strong><br><span class="note">※以降、登場キャラが1名増えるごとに +1円（外税）</span></td>
+      </tr>
+    </table>
+    <p class="note">※文字数は「セリフ本編のみ」で換算いたします（ト書き・SE指定・タイトル・キャラ紹介等は含みません）。</p>
+  </div>
+
+  <!-- 割引プラン -->
+  <div class="card">
+    <h2>お得な割引プラン</h2>
+    <div class="discount-box">
+      <h3>継続割：1文字 2.5円（内税）</h3>
+      <p>初回ご依頼時も適用可能です。ご依頼時（当月）に次回分（納品月の翌月）の制作を続けてご依頼いただいた方限定となります。次回が確約されている場合、次回分にも割引価格を適用いたします。</p>
+    </div>
+    <div class="discount-box">
+      <h3>同人声優様割：1文字 2円（内税）</h3>
+      <p>ご自身のサークルを運営されている同人声優様限定の特別割引です。</p>
+    </div>
+    <p class="note">※割引プランは通常シナリオ（キャラ1名）が対象となります。複数キャラの場合や併用可否については別途ご相談ください。</p>
+  </div>
+
+  <!-- 見積もりシミュレーター -->
+  <div class="card">
+    <h2>自動お見積もりツール</h2>
+
+    <div class="form-group">
+      <label for="chars">想定文字数（本編セリフのみ）</label>
+      <input type="number" id="chars" value="10000" min="1000" step="500" oninput="calculate()">
+    </div>
+
+    <div class="form-group">
+      <label for="plan">適用プラン・割引</label>
+      <select id="plan" onchange="toggleCharacters(); calculate();">
+        <option value="normal">通常料金（キャラ数で変動・外税）</option>
+        <option value="repeat">継続割（1文字 2.5円・内税）</option>
+        <option value="va">同人声優様割（1文字 2円・内税）</option>
+      </select>
+    </div>
+
+    <div class="form-group" id="charaGroup">
+      <label for="charaCount">登場キャラクター数</label>
+      <select id="charaCount" onchange="calculate()">
+        <option value="1">1名（3円/文字・外税）</option>
+        <option value="2">2名（4円/文字・外税）</option>
+        <option value="3">3名（5円/文字・外税）</option>
+        <option value="4">4名（6円/文字・外税）</option>
+        <option value="5">5名（7円/文字・外税）</option>
+      </select>
+    </div>
+
+    <div class="result-box">
+      <div class="result-label">概算お見積もり金額（税込）</div>
+      <p class="result-price" id="totalPrice">¥33,000</p>
+      <div class="result-sub" id="priceDetail">（10,000文字 × 3円 = 30,000円 ＋ 消費税10%）</div>
+      <button class="btn" onclick="copyEstimate()">見積もり内容をコピー</button>
+      <a href="contact.html" class="btn btn-outline">この内容で相談する</a>
+      <div class="copy-msg" id="copyMsg">コピーしました！DMやフォームに貼り付けてご使用ください。</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 真白よぞら / 宵之世舎
+</footer>
+
+<script>
+  function toggleCharacters() {
+    const plan = document.getElementById('plan').value;
+    document.getElementById('charaGroup').style.display = (plan === 'normal') ? 'block' : 'none';
+  }
+
+  function calculate() {
+    const chars = parseInt(document.getElementById('chars').value, 10) || 0;
+    const plan = document.getElementById('plan').value;
+    const charaCount = parseInt(document.getElementById('charaCount').value, 10) || 1;
+
+    let total = 0;
+    let detailText = '';
+    let planLabel = '';
+
+    if (plan === 'normal') {
+      // 1人: 3円, 2人: 4円, 3人: 5円...（すべて外税）
+      const unitPrice = (charaCount === 1) ? 3 : (4 + (charaCount - 2));
+      const subtotal = chars * unitPrice;
+      const tax = Math.floor(subtotal * 0.1);
+      total = subtotal + tax;
+      planLabel = `通常料金（キャラ${charaCount}名・1文字${unitPrice}円・外税）`;
+      detailText = `（${chars.toLocaleString()}文字 × ${unitPrice}円 = ${subtotal.toLocaleString()}円 ＋ 消費税10%）`;
+    } else if (plan === 'repeat') {
+      // 継続割: 2.5円（内税）
+      total = Math.floor(chars * 2.5);
+      planLabel = '継続割（1文字2.5円・内税）';
+      detailText = `（${chars.toLocaleString()}文字 × 2.5円・税込）`;
+    } else if (plan === 'va') {
+      // 同人声優様割: 2円（内税）
+      total = Math.floor(chars * 2);
+      planLabel = '同人声優様割（1文字2円・内税）';
+      detailText = `（${chars.toLocaleString()}文字 × 2円・税込）`;
+    }
+
+    document.getElementById('totalPrice').innerText = `¥${total.toLocaleString()}`;
+    document.getElementById('priceDetail').innerText = detailText;
+
+    // コピー用に保持
+    window.latestEstimate =
+`【お見積もり内容】
+・プラン：${planLabel}
+・想定文字数：${chars.toLocaleString()}文字（本編のみ）
+・概算金額：${total.toLocaleString()}円（税込）`;
+  }
+
+  function copyEstimate() {
+    navigator.clipboard.writeText(window.latestEstimate).then(() => {
+      const msg = document.getElementById('copyMsg');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 2500);
+    });
+  }
+
+  // 初期計算
+  calculate();
+</script>
+
+</body>
+</html>
