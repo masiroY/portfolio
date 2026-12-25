@@ -48,6 +48,118 @@
       background-attachment: fixed;
     }
 
+    /* ===== 左上固定：三本線（ハンバーガー）メニュー ===== */
+    .menu-toggle-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 2001;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 6px 20px rgba(180, 140, 170, 0.22);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.25s ease;
+    }
+    .menu-toggle-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 101, 156, 0.28);
+    }
+    .menu-toggle-btn span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--accent-gradient);
+      transition: all 0.3s ease;
+    }
+    .menu-toggle-btn.is-open span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+    .menu-toggle-btn.is-open span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle-btn.is-open span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 30, 48, 0.35);
+      backdrop-filter: blur(4px);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .nav-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 270px;
+      max-width: 82vw;
+      height: 100vh;
+      background: rgba(255, 250, 252, 0.96);
+      border-right: 1.5px solid var(--card-border);
+      box-shadow: 8px 0 32px rgba(140, 100, 130, 0.18);
+      backdrop-filter: blur(16px);
+      z-index: 2000;
+      padding: 88px 22px 30px;
+      transform: translateX(-105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .side-nav.is-open {
+      transform: translateX(0);
+    }
+    .side-nav-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin: 0 0 8px 10px;
+    }
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(240, 190, 215, 0.45);
+      transition: all 0.2s ease;
+    }
+    .side-nav a:hover,
+    .side-nav a.is-current {
+      background: var(--accent-gradient);
+      color: #fff;
+      border-color: transparent;
+      transform: translateX(4px);
+      box-shadow: 0 4px 14px rgba(255, 101, 156, 0.3);
+    }
+
     /* 18禁年齢確認モーダル */
     .age-gate-overlay {
       position: fixed;
@@ -147,7 +259,7 @@
 
     /* メッセージウィンドウ風ヘッダー */
     header {
-      padding: 70px 0 50px;
+      padding: 86px 0 50px;
     }
     .header-window {
       background: var(--card-bg);
@@ -584,6 +696,25 @@
   </style>
 </head>
 <body id="top">
+
+  <!-- 左上固定：三本線メニューボタン -->
+  <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="メニューを開く" onclick="toggleSideMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- 背景暗転オーバーレイ -->
+  <div class="nav-overlay" id="navOverlay" onclick="toggleSideMenu()"></div>
+
+  <!-- スライドメニュー -->
+  <nav class="side-nav" id="sideNav">
+    <div class="side-nav-label">Menu</div>
+    <a href="index.html" class="is-current">🏠 ホーム（ポートフォリオ）</a>
+    <a href="price.html">💰 料金・お見積もり</a>
+    <a href="terms.html">📜 利用規約</a>
+    <a href="contact.html">✉️ ご依頼</a>
+  </nav>
 
   <!-- 年齢確認ポップアップ（18禁ADV風） -->
   <div id="age-gate" class="age-gate-overlay">
@@ -1511,6 +1642,12 @@
   </div>
 
   <script>
+    function toggleSideMenu() {
+      document.getElementById('menuToggleBtn').classList.toggle('is-open');
+      document.getElementById('sideNav').classList.toggle('is-open');
+      document.getElementById('navOverlay').classList.toggle('is-open');
+    }
+
     // 年齢確認の判定（セッション保持）
     window.addEventListener('DOMContentLoaded', () => {
       const isPassed = sessionStorage.getItem('age_verified');
