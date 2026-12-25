@@ -228,63 +228,56 @@
     }
     .btn-age-no:hover { background: #e4d7e1; color: #3b2840; }
 
-    /* ===== コンテンツ本体 ===== */
+    /* ===== ファーストビュー：ロゴ全面表示 ===== */
+    .hero-screen {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 60px 24px 80px;
+    }
+    .hero-logo {
+      width: min(680px, 90vw);
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+      user-select: none;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent-sub);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+    .scroll-hint:hover { opacity: 1; }
+    .scroll-hint .arrow {
+      font-size: 1rem;
+      animation: bounceDown 1.8s infinite ease-in-out;
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ===== 下部コンテンツ本体 ===== */
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 84px 20px 60px;
-    }
-
-    /* ヒーローエリア */
-    .hero-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 48px 32px;
-      text-align: center;
-      box-shadow: var(--window-shadow);
-      backdrop-filter: blur(14px);
-      margin-bottom: 34px;
-      position: relative;
-      overflow: hidden;
-    }
-    .status-badge {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #ff3377;
-      background: rgba(255, 51, 119, 0.08);
-      border: 1px solid rgba(255, 51, 119, 0.28);
-      padding: 4px 16px;
-      border-radius: 99px;
-      margin-bottom: 14px;
-    }
-    .hero-sub {
-      font-size: 0.86rem;
-      color: var(--accent-sub);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      color: #3d2345;
-      margin-bottom: 14px;
-      letter-spacing: 0.02em;
-      text-shadow: 0 2px 12px rgba(255, 120, 170, 0.2);
-    }
-    .hero-lead {
-      color: var(--text-sub);
-      font-size: 1rem;
-      max-width: 620px;
-      margin: 0 auto;
-      line-height: 1.85;
-    }
-    .hero-lead strong {
-      color: var(--accent);
-      font-weight: 700;
+      padding: 40px 20px 60px;
     }
 
     /* セクション見出し */
@@ -320,7 +313,7 @@
       padding: 22px 24px;
       box-shadow: var(--window-shadow);
       backdrop-filter: blur(12px);
-      margin-bottom: 38px;
+      margin-bottom: 42px;
     }
     .news-list {
       list-style: none;
@@ -361,7 +354,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
-      margin-bottom: 38px;
+      margin-bottom: 42px;
     }
     .nav-card {
       background: var(--card-bg);
@@ -482,18 +475,17 @@
     </div>
   </div>
 
-  <div class="container">
-    <!-- ヒーローエリア -->
-    <div class="hero-card">
-      <span class="status-badge">ご依頼受付中</span>
-      <div class="hero-sub">Scenario Writer / シナリオライター</div>
-      <h1>真白よぞら</h1>
-      <p class="hero-lead">
-        音声作品・ASMR・各種メディア向けのシナリオを執筆しています。<br>
-        <strong>「声優様が最も演じやすく、リスナーが深く没入できるシナリオ」</strong>をお届けします。
-      </p>
-    </div>
+  <!-- ファーストビュー：ロゴ全面表示 -->
+  <section class="hero-screen">
+    <img src="真白よぞらロゴ.png" alt="MASIRO YOZORA" class="hero-logo">
+    <a href="#news" class="scroll-hint">
+      <span>SCROLL</span>
+      <span class="arrow">↓</span>
+    </a>
+  </section>
 
+  <!-- スクロール後のコンテンツ -->
+  <div class="container" id="news">
     <!-- お知らせ -->
     <div class="section-title">
       <span class="en">News</span>
