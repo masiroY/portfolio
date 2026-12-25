@@ -1,1 +1,683 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>制作実績 | 真白よぞら</title>
+  <style>
+    :root {
+      --bg-base: #fcf8fa;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(240, 190, 215, 0.65);
+      --accent: #ff659c;
+      --accent-sub: #8470ff;
+      --accent-gradient: linear-gradient(135deg, #ff7ba8 0%, #a48eff 100%);
+      --text: #2f2734;
+      --text-sub: #78697f;
+      --border-color: rgba(230, 200, 220, 0.65);
+      --window-shadow: 0 10px 30px rgba(180, 140, 170, 0.15);
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255, 215, 230, 0.6) 0%, transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(220, 215, 255, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 50% 60%, rgba(255, 235, 245, 0.5) 0%, transparent 60%),
+        linear-gradient(180deg, #fff7fa 0%, #f7f1f9 50%, #f4effa 100%);
+      background-attachment: fixed;
+    }
+
+    /* ===== 左上固定：三本線メニュー ===== */
+    .menu-toggle-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 2001;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 6px 20px rgba(180, 140, 170, 0.22);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.25s ease;
+    }
+    .menu-toggle-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 101, 156, 0.28);
+    }
+    .menu-toggle-btn span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--accent-gradient);
+      transition: all 0.3s ease;
+    }
+    .menu-toggle-btn.is-open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .menu-toggle-btn.is-open span:nth-child(2) { opacity: 0; }
+    .menu-toggle-btn.is-open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 30, 48, 0.35);
+      backdrop-filter: blur(4px);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .nav-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+    .side-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 270px;
+      max-width: 82vw;
+      height: 100vh;
+      background: rgba(255, 250, 252, 0.96);
+      border-right: 1.5px solid var(--card-border);
+      box-shadow: 8px 0 32px rgba(140, 100, 130, 0.18);
+      backdrop-filter: blur(16px);
+      z-index: 2000;
+      padding: 88px 22px 30px;
+      transform: translateX(-105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .side-nav.is-open { transform: translateX(0); }
+    .side-nav-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin: 0 0 8px 10px;
+    }
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(240, 190, 215, 0.45);
+      transition: all 0.2s ease;
+    }
+    .side-nav a:hover,
+    .side-nav a.is-current {
+      background: var(--accent-gradient);
+      color: #fff;
+      border-color: transparent;
+      transform: translateX(4px);
+      box-shadow: 0 4px 14px rgba(255, 101, 156, 0.3);
+    }
+
+    /* ===== コンテンツ本体 ===== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 88px 20px 60px;
+    }
+    .page-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .page-sub {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #3d2345;
+      margin-bottom: 10px;
+    }
+    .lead {
+      color: var(--text-sub);
+      font-size: 0.96rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #3b2844;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+    .count-badge {
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+    .work-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--window-shadow);
+      transition: all 0.25s ease;
+    }
+    .work-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(230, 130, 170, 0.22);
+    }
+    .thumb-wrapper {
+      width: 100%;
+      height: 200px;
+      background: #f8eff4;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #f2e2eb;
+    }
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .work-card:hover .thumb-img { transform: scale(1.06); }
+    .card-body {
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .work-title {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #3b2844;
+      transition: color 0.2s;
+    }
+    .work-card:hover .work-title { color: var(--accent); }
+    .work-info {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #f2e4ec;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .work-cv {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+    .link-hint {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    .other-works-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .other-work-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(180, 150, 170, 0.08);
+    }
+    .other-work-item h4 {
+      font-size: 0.98rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .other-work-item ul {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+    .other-work-item li { margin-bottom: 4px; }
+    .other-work-item li::before {
+      content: "♡ ";
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    .scroll-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 6px 20px rgba(255, 101, 156, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1000;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .scroll-to-top:hover { transform: translateY(-4px) scale(1.05); }
+    .scroll-to-top svg { width: 18px; height: 18px; margin-bottom: -2px; }
+    .scroll-to-top span { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.05em; }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px 50px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+  </style>
+</head>
+<body id="top">
+
+<button class="menu-toggle-btn" id="menuToggleBtn" aria-label="メニューを開く" onclick="toggleSideMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+<div class="nav-overlay" id="navOverlay" onclick="toggleSideMenu()"></div>
+<nav class="side-nav" id="sideNav">
+  <div class="side-nav-label">Menu</div>
+  <a href="index.html">🏠 TOP</a>
+  <a href="profile.html">👤 プロフィール</a>
+  <a href="works.html" class="is-current">📚 実績</a>
+  <a href="price.html">💰 料金・お見積もり</a>
+  <a href="terms.html">📜 利用規約</a>
+  <a href="contact.html">✉️ ご依頼</a>
+</nav>
+
+<a href="#top" class="scroll-to-top" aria-label="ページ最上部へ戻る">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+  <span>TOP</span>
+</a>
+
+<div class="container">
+  <div class="page-header">
+    <span class="page-sub">Works Gallery</span>
+    <h1>制作実績</h1>
+    <p class="lead">DLsite音声作品および各種メディア向けの執筆実績一覧です。</p>
+  </div>
+
+  <div class="section-header">
+    <h2>DLsite 音声作品</h2>
+    <span class="count-badge">全 52 作品</span>
+  </div>
+
+  <div class="works-grid">
+    <!-- 1 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/announce/=/product_id/RJ01747356.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/ana/doujin/RJ01748000/RJ01747356_ana_img_main_240x240.webp" alt="高潔なる爆乳猫王子様は淫らなメスへと発情する" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">高潔なる爆乳猫王子様は淫らなメスへと発情する</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 2 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01724941.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01725000/RJ01724941_img_main_240x240.webp" alt="甘々躾えっち" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">甘々躾えっち。~私が君の全部貰うね♡よわよわマゾオスな君を調教ストーリー♡~</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 3 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/announce/=/product_id/RJ01747807.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/ana/doujin/RJ01748000/RJ01747807_ana_img_main_240x240.webp" alt="癒し系女神のあまあま授乳レッスン" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">癒し系女神のあまあま授乳レッスン～母乳が出る体になるまでたっぷり濃厚子作りセックス～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 4 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01708435.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01709000/RJ01708435_img_main_240x240.webp" alt="おほ堕ち女神、神格剥奪強○発情催○" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">おほ堕ち女神、神格剥奪強○発情催○ ～あなたは選ばれた勇者なのです…ぁんっ！?おまんこから卑しい音出ちゃうぅ～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 5 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01709254.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01710000/RJ01709254_img_main_240x240.webp" alt="怪盗パコリーヌの七変化ックス" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">怪盗パコリーヌの七変化ックス〜稀代の怪盗♀が主婦に化けて、聞き込み中の探偵をちん媚び甘々セックスで翻弄する〜</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 6 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01704991.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01705000/RJ01704991_img_main_240x240.webp" alt="絶対陥落♡いじわるメンズエステ我慢我慢フルコース" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【特典漫画付♡】絶対陥落♡いじわるメンズエステ我慢我慢フルコース♡</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 7 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01674174.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01675000/RJ01674174_img_main_240x240.webp" alt="敗戦の戦乙女、屈辱のおま〇こ調教私は快楽おほ堕ちしない" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【敗北無様堕ち】敗戦の戦乙女、屈辱のおま〇こ調教私は快楽おほ堕ちしない</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 8 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01690831.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01691000/RJ01690831_img_main_240x240.webp" alt="ダウナー系不思議の国のメイドさん" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">ダウナー系不思議の国のメイドさんwithご主人様 feat.ドキドキハメハメ強引ドスケベ密着プレイ日記</h3><div class="work-info"><span class="work-cv">CV: 涼花みなせ</span><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 9 -->
+    <a class="work-card" href="https://www.dlsite.com/home/work/=/product_id/RJ01715412.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01716000/RJ01715412_img_main_240x240.webp" alt="ネモフィラの祝福をあなたに贈ろう 体験版" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">ネモフィラの祝福をあなたに贈ろう 体験版</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 10 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01647223.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01648000/RJ01647223_img_main_240x240.webp" alt="氷のムチムチ姫騎士の雑魚おま〇こ種付け孕ませ契約2" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">氷のムチムチ姫騎士の雑魚おま〇こ種付け孕ませ契約2 ～あんなゴミクズのちんぽ、私が切り落として……お゛っ！?おほぉおッ♡～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 11 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01664740.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01665000/RJ01664740_img_main_240x240.webp" alt="弥里万亭れでぃお" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">ちょっとエッチな落語が聴ける弥里万亭れでぃお～今宵は時ヌキ～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 12 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01599480.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01600000/RJ01599480_img_main_240x240.webp" alt="大妖狐の傲慢な雑魚おま〇こ搾精交尾" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">大妖狐の傲慢な雑魚おま〇こ搾精交尾〜妾の生贄となるがよいのじゃ！ひぃっ！? な、なんじゃ、奥、そこ……っ！～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 13 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01543025.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01544000/RJ01543025_img_main_240x240.webp" alt="壁穴風俗" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【壁穴風俗】顔の見えないギャル風俗嬢にド下品フェラで搾られる ～変態お兄さん専用じゅぼじゅぼサービス～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 14 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01612159.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01613000/RJ01612159_img_main_240x240.webp" alt="清楚系元カノJKは拗らせおま〇こ堕ち" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">清楚系元カノJKは拗らせおま〇こ堕ち～キミ専用チン媚びおま〇こでまたラブラブしようね♡～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 15 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01600529.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01601000/RJ01600529_img_main_240x240.webp" alt="浮気ごっこ♡～地元の幼馴染ギャル〜" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">浮気ごっこ♡～地元の幼馴染ギャル〜「彼女さんとの不満、全部あたしにぶつけて?」</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 16 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01604082.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01605000/RJ01604082_img_main_240x240.webp" alt="あーしはキミ専用全肯定女神様" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【ぐちゅぐぽ耳舐め&囁き多め】あーしはキミ専用全肯定女神様♡</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 17 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01593431.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01594000/RJ01593431_img_main_240x240.webp" alt="童貞の僕にセックスを教えてくれた従姉と久しぶりに絡み合った夜" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">童貞の僕にセックスを教えてくれた従姉と久しぶりに絡み合った夜</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 18 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01579210.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01580000/RJ01579210_img_main_240x240.webp" alt="ムチムチ上位貴族吸血姫さまの強○寵愛性活" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">ムチムチ上位貴族吸血姫さまの強○寵愛性活～おまえはわらわのものなのじゃ～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 19 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01574462.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01575000/RJ01574462_img_main_240x240.webp" alt="ねむあま発情ダウナー巨乳妹" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">ねむあま発情ダウナー巨乳妹～大好きな兄に射精されないと布団から出ないようです～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 20 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01566324.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01567000/RJ01566324_img_main_240x240.webp" alt="彼女持ちの先輩とどうしてもエッチしたい後輩OL" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">彼女持ちの先輩とどうしてもエッチしたい後輩OL</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 21 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01556775.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01557000/RJ01556775_img_main_240x240.webp" alt="メイド怪盗、推参す！" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">メイド怪盗、推参す！～アナタの童貞♂いただきマス♀～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 22 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01535761.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01536000/RJ01535761_img_main_240x240.webp" alt="低音爆乳サキュバス王子様はおほ声ドスケベなメスになりたい" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">低音爆乳サキュバス王子様はおほ声ドスケベなメスになりたい</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 23 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01551565.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01552000/RJ01551565_img_main_240x240.webp" alt="高潔ムチムチ姫騎士様の雑魚おま〇こ種付け孕ませ契約" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">高潔ムチムチ姫騎士様の雑魚おま〇こ種付け孕ませ契約~お゛っ、僕は絶対にお前のちんぽには屈しないぃい~</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 24 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01529381.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01530000/RJ01529381_img_main_240x240.webp" alt="やさしい女狐先生の童貞ふでおろし" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">やさしい女狐先生の童貞ふでおろし</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 25 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01502352.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01503000/RJ01502352_img_main_240x240.webp" alt="博多弁ギャル先輩とばりすごか冤罪エッチ" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">博多弁ギャル先輩とばりすごか冤罪エッチ♡</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 26 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01478671.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01479000/RJ01478671_img_main_240x240.webp" alt="メリー寝取りスマス" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【背徳感たっぷり逆NTR】メリー寝取りスマス〜悪友のコンカフェ嬢に、ねっとり堕とされる聖夜〜</h3><div class="work-info"><span class="work-cv">CV: まりい</span><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 27 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01492685.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01493000/RJ01492685_img_main_240x240.webp" alt="寝取られカノジョの強がりセックス" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">寝取られカノジョの強がりセックス～パパちんぽに快楽堕ちしたギャルの裏の顔～</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 28 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01482728.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01483000/RJ01482728_img_main_240x240.webp" alt="初心者サウナーお嬢様のあちあち理解らせエッチ" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【バイノーラル】初心者サウナーお嬢様のあちあち理解らせエッチ</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 29 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01465522.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01466000/RJ01465522_img_main_240x240.webp" alt="爆乳金髪娘とハワイでラブあまアバンチュール" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">爆乳金髪娘とハワイでラブあまアバンチュール〜傷心旅行中の男と家出娘の燃え上がる恋〜</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 30 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01458485.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01459000/RJ01458485_img_main_240x240.webp" alt="低音ダウナー爆乳王子様JK" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">低音ダウナー爆乳王子様JKは自分がオホ声響かせるドスケベな雌だってまだ知らない</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 31 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01457707.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01458000/RJ01457707_img_main_240x240.webp" alt="アングラ彫り師の溺愛セックス" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">「中出しくらいで怒らねぇよ。養ってやるから、横にいろ」〜アングラ彫り師の溺愛セックス〜</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 32 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01453564.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01454000/RJ01453564_img_main_240x240.webp" alt="くの一見習い、お世話させていただきますっ" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【バイノーラル】くの一見習い、お世話させていただきますっ！</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 33 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01446881.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01447000/RJ01446881_img_main_240x240.webp" alt="ヤンデレストーカー女に愛されて一滴残らず搾られる" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">ヤンデレストーカー女に愛されて一滴残らず搾られる</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 34 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01439394.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01440000/RJ01439394_img_main_240x240.webp" alt="幼馴染の少女は、だ~いすきな勇者の帰りを待って妄想プレイ" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【CV.月見れもん様x1人2役x妄想プレイx処女喪失】幼馴染の少女は、だ~いすきな勇者の帰りを待って妄想プレイ</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 35 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01440175.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01441000/RJ01440175_img_main_240x240.webp" alt="ダークエルフは人間との交尾で闇の魔法を使ってもOKです" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【CV.夏目ミカコ様xバイノーラル】ダークエルフは人間との交尾で闇の魔法を使ってもOKです！?</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 36 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01441815.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01442000/RJ01441815_img_main_240x240.webp" alt="悪役レスラーの優雅でエッチな休日プロレス" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">悪役レスラーの優雅でエッチな休日プロレス</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 37 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01434117.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01435000/RJ01434117_img_main_240x240.webp" alt="軟体インストラクターのやわあまイチャラブえっち" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">軟体インストラクターのやわあまイチャラブえっち</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 38 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01424756.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01425000/RJ01424756_img_main_240x240.webp" alt="控えめ自動車整備士お姉さんと大胆イチャラブカーセックス" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">控えめ自動車整備士お姉さんと大胆イチャラブカーセックス</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 39 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01407335.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01408000/RJ01407335_img_main_240x240.webp" alt="ギャル姫様の年に1度のダーリンしゅきしゅきエッチ" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">ギャル姫様の年に1度のダーリンしゅきしゅきエッチ</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 40 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01420491.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01421000/RJ01420491_img_main_240x240.webp" alt="メ○ガキいじめっ子はご主人様の孕み袋" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">メ○ガキいじめっ子はご主人様の孕み袋</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 41 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01408326.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01409000/RJ01408326_img_main_240x240.webp" alt="依存気質なダウナー地雷系女子 舞ちゃん" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【メンヘラ少女×純愛】依存気質なダウナー地雷系女子 舞ちゃんと純愛イチャラブSEX【バイノーラル】</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 42 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01419496.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01420000/RJ01419496_img_main_240x240.webp" alt="堅物OLお姉さんとの居酒屋泥酔インモラルえっち" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">堅物OLお姉さんとの居酒屋泥酔インモラルえっち</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 43 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01416790.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01417000/RJ01416790_img_main_240x240.webp" alt="現場の押しに弱いお姉さんが可愛くてしょうがない" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">現場の押しに弱いお姉さんが可愛くてしょうがない</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 44 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01412908.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01413000/RJ01412908_img_main_240x240.webp" alt="なにわのたこ焼きお姉さんとめっちゃええことする話" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">なにわのたこ焼きお姉さんとめっちゃええことする話</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 45 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01408469.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01409000/RJ01408469_img_main_240x240.webp" alt="鬼つよゴブリンクイーンが冒険者と愛を育む" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">【バイノーラル/耳舐め/高画質イラスト同梱】一目ぼれエッチ!! 鬼つよゴブリンクイーンが冒険者と愛を育む♡</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 46 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01406195.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01407000/RJ01406195_img_main_240x240.webp" alt="プロゲーマーによる外出イヤイヤえっち" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">プロゲーマーによる外出イヤイヤえっち♡</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 47 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01396952.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01397000/RJ01396952_img_main_240x240.webp" alt="デカパイバックパッカーお姉さん、海の向こうから襲来！" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">デカパイバックパッカーお姉さん、海の向こうから襲来！</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 48 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01398622.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01399000/RJ01398622_img_main_240x240.webp" alt="黒鐘探偵事務所XXXX録" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">黒鐘探偵事務所XXXX録【関西弁/おねショタ】</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 49 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01392524.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01393000/RJ01392524_img_main_240x240.webp" alt="俺にだけ甘いメス声を聞かせてくれるダウナー同級生" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">俺にだけ甘いメス声を聞かせてくれるダウナー同級生</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 50 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01381307.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01382000/RJ01381307_img_main_240x240.webp" alt="引っ越し先のどちゃシコベビーシッターとの夜な夜な甘々エッチ時間" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">引っ越し先のどちゃシコベビーシッターとの夜な夜な甘々エッチ時間</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 51 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01384465.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01385000/RJ01384465_img_main_240x240.webp" alt="博多弁の先輩OLに甘やかしてもらう全肯定いちゃあまデート" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">博多弁の先輩OLに甘やかしてもらう全肯定いちゃあまデート「キミのこと...ばり好いとーよ♡」【バイノーラル/癒し/1時間】</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+    <!-- 52 -->
+    <a class="work-card" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01383063.html" target="_blank" rel="noopener">
+      <div class="thumb-wrapper"><img class="thumb-img" src="https://img.dlsite.jp/resize/images2/work/doujin/RJ01384000/RJ01383063_img_main_240x240.webp" alt="幼馴染は受験で不安なあなたに”最高の息抜き”をしてあげたい！" loading="lazy"></div>
+      <div class="card-body"><h3 class="work-title">幼馴染は受験で不安なあなたに”最高の息抜き”をしてあげたい！～おほぉ！大好きなキミのおちんちんでイクぅ♡～【KU100収録】</h3><div class="work-info"><span class="link-hint">詳細を見る ↗</span></div></div>
+    </a>
+  </div>
+
+  <div class="section-header">
+    <h2>その他の執筆実績</h2>
+    <span class="count-badge">非公開案件・別メディア等</span>
+  </div>
+  <div class="other-works-list">
+    <div class="other-work-item">
+      <h4>YouTube シナリオ</h4>
+      <ul>
+        <li>事件解説動画シナリオ</li>
+        <li>日本称賛系ショート動画</li>
+        <li>スカッと系ショート動画</li>
+        <li>恋愛・ラブコメ動画</li>
+      </ul>
+    </div>
+    <div class="other-work-item">
+      <h4>成人向け漫画シナリオ</h4>
+      <ul>
+        <li>同人オリジナル漫画</li>
+        <li>有名作品の二次創作シナリオ各種</li>
+        <li>プロット・ネーム構成協力</li>
+      </ul>
+    </div>
+    <div class="other-work-item">
+      <h4>ラジオCM・WEBライティング</h4>
+      <ul>
+        <li>ラジオ40秒CM シナリオ作成</li>
+        <li>学習系WEBサイト SEO記事執筆</li>
+        <li>構成案作成・リライト</li>
+      </ul>
+    </div>
+    <div class="other-work-item">
+      <h4>作詞（リリック）</h4>
+      <ul>
+        <li>音楽グループ オリジナルソング</li>
+        <li>VTuber様 オリジナル楽曲作詞</li>
+        <li>世界観に合わせた詞の書き下ろし</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 真白よぞら / 宵之世舎
+</footer>
+
+<script>
+  function toggleSideMenu() {
+    document.getElementById('menuToggleBtn').classList.toggle('is-open');
+    document.getElementById('sideNav').classList.toggle('is-open');
+    document.getElementById('navOverlay').classList.toggle('is-open');
+  }
+</script>
+
+</body>
+</html>
