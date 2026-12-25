@@ -428,6 +428,7 @@
 
 <script>
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ3jz2YrtxemXw0v9tmTJNR1CAWnpw49csYoEt3cwfVdLCUD1tc-AGk48wT5c3yIjoa2rvfkbh9OBSr/pub?gid=0&single=true&output=csv';
+  const CACHE_KEY = 'works_csv_cache_v1';
 
   function toggleSideMenu() {
     document.getElementById('menuToggleBtn').classList.toggle('is-open');
@@ -516,69 +517,98 @@
     };
   }
 
+  function renderWorks(csvText) {
+    const grid = document.getElementById('worksGrid');
+    const countEl = document.getElementById('worksCount');
+    const rows = parseCSV(csvText);
+
+    // 1行目はヘッダー（発売日, 作品名, 作品URL, サムネイル画像URL, 表示）
+    const items = rows.slice(1)
+      .map((cols, index) => ({
+        date: (cols[0] || '').trim(),
+        title: (cols[1] || '').trim(),
+        url: (cols[2] || '').trim(),
+        thumb: (cols[3] || '').trim(),
+        show: (cols[4] || 'TRUE').trim().toUpperCase(),
+        index
+      }))
+      .filter(item => item.title && item.url && item.show !== 'FALSE' && item.show !== '0' && item.show !== '非表示');
+
+    // 発売日が入っている作品を新しい順に並べ、空欄は元の順序のまま後ろへ
+    items.sort((a, b) => {
+      if (a.date && b.date) {
+        const da = Date.parse(a.date.replace(/\//g, '-'));
+        const db = Date.parse(b.date.replace(/\//g, '-'));
+        if (!isNaN(da) && !isNaN(db) && da !== db) return db - da;
+        if (a.date !== b.date) return b.date.localeCompare(a.date);
+      }
+      if (a.date && !b.date) return -1;
+      if (!a.date && b.date) return 1;
+      return a.index - b.index;
+    });
+
+    countEl.textContent = `全 ${items.length} 作品`;
+
+    if (items.length === 0) {
+      grid.innerHTML = '<div class="status-msg">表示できる作品がありません。</div>';
+      return;
+    }
+
+    grid.innerHTML = items.map(item => {
+      const release = formatReleaseDate(item.date);
+      return `
+        <a class="work-card" href="${escapeHTML(item.url)}" target="_blank" rel="noopener">
+          <div class="thumb-wrapper">
+            <img class="thumb-img" src="${escapeHTML(item.thumb)}" alt="${escapeHTML(item.title)}" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3 class="work-title">${escapeHTML(item.title)}</h3>
+            <div class="work-info">
+              ${release.text ? `<span class="work-date${release.isUpcoming ? ' is-upcoming' : ''}">${escapeHTML(release.text)}</span>` : ''}
+              <span class="link-hint">詳細を見る ↗</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
   async function loadWorks() {
     const grid = document.getElementById('worksGrid');
     const countEl = document.getElementById('worksCount');
 
+    // 1. まず localStorage のキャッシュがあれば即座に表示
+    let cachedCSV = null;
+    try {
+      cachedCSV = localStorage.getItem(CACHE_KEY);
+      if (cachedCSV) {
+        renderWorks(cachedCSV);
+      }
+    } catch (e) {
+      console.warn('localStorage read failed:', e);
+    }
+
+    // 2. 裏側で最新CSVを取得し、差分があれば表示とキャッシュを更新
     try {
       const res = await fetch(CSV_URL, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const csvText = await res.text();
-      const rows = parseCSV(csvText);
+      const latestCSV = await res.text();
 
-      // 1行目はヘッダー（発売日, 作品名, 作品URL, サムネイル画像URL, 表示）
-      const items = rows.slice(1)
-        .map((cols, index) => ({
-          date: (cols[0] || '').trim(),
-          title: (cols[1] || '').trim(),
-          url: (cols[2] || '').trim(),
-          thumb: (cols[3] || '').trim(),
-          show: (cols[4] || 'TRUE').trim().toUpperCase(),
-          index
-        }))
-        .filter(item => item.title && item.url && item.show !== 'FALSE' && item.show !== '0' && item.show !== '非表示');
-
-      // 発売日が入っている作品を新しい順に並べ、空欄は元の順序のまま後ろへ
-      items.sort((a, b) => {
-        if (a.date && b.date) {
-          const da = Date.parse(a.date.replace(/\//g, '-'));
-          const db = Date.parse(b.date.replace(/\//g, '-'));
-          if (!isNaN(da) && !isNaN(db) && da !== db) return db - da;
-          if (a.date !== b.date) return b.date.localeCompare(a.date);
+      if (latestCSV && latestCSV !== cachedCSV) {
+        renderWorks(latestCSV);
+        try {
+          localStorage.setItem(CACHE_KEY, latestCSV);
+        } catch (e) {
+          console.warn('localStorage write failed:', e);
         }
-        if (a.date && !b.date) return -1;
-        if (!a.date && b.date) return 1;
-        return a.index - b.index;
-      });
-
-      countEl.textContent = `全 ${items.length} 作品`;
-
-      if (items.length === 0) {
-        grid.innerHTML = '<div class="status-msg">表示できる作品がありません。</div>';
-        return;
       }
-
-      grid.innerHTML = items.map(item => {
-        const release = formatReleaseDate(item.date);
-        return `
-          <a class="work-card" href="${escapeHTML(item.url)}" target="_blank" rel="noopener">
-            <div class="thumb-wrapper">
-              <img class="thumb-img" src="${escapeHTML(item.thumb)}" alt="${escapeHTML(item.title)}" loading="lazy">
-            </div>
-            <div class="card-body">
-              <h3 class="work-title">${escapeHTML(item.title)}</h3>
-              <div class="work-info">
-                ${release.text ? `<span class="work-date${release.isUpcoming ? ' is-upcoming' : ''}">${escapeHTML(release.text)}</span>` : ''}
-                <span class="link-hint">詳細を見る ↗</span>
-              </div>
-            </div>
-          </a>
-        `;
-      }).join('');
     } catch (err) {
       console.error(err);
-      countEl.textContent = '読み込みエラー';
-      grid.innerHTML = '<div class="status-msg">作品データの読み込みに失敗しました。しばらくしてから再度お試しください。</div>';
+      // キャッシュが無い場合だけエラー表示を出す
+      if (!cachedCSV) {
+        countEl.textContent = '読み込みエラー';
+        grid.innerHTML = '<div class="status-msg">作品データの読み込みに失敗しました。しばらくしてから再度お試しください。</div>';
+      }
     }
   }
 
