@@ -549,11 +549,39 @@
       document.getElementById('navOverlay').classList.toggle('is-open');
     }
 
+    // 自動スクロールの予約（初回のみ・約2.2秒後）
+    let autoScrollTimer = null;
+    function scheduleAutoScroll() {
+      if (sessionStorage.getItem('auto_scrolled') === 'true') return;
+
+      const cancelScroll = () => {
+        if (autoScrollTimer) {
+          clearTimeout(autoScrollTimer);
+          autoScrollTimer = null;
+        }
+        window.removeEventListener('wheel', cancelScroll);
+        window.removeEventListener('touchmove', cancelScroll);
+      };
+
+      window.addEventListener('wheel', cancelScroll, { passive: true });
+      window.addEventListener('touchmove', cancelScroll, { passive: true });
+
+      autoScrollTimer = setTimeout(() => {
+        const newsEl = document.getElementById('news');
+        if (newsEl && window.scrollY < 50) {
+          newsEl.scrollIntoView({ behavior: 'smooth' });
+          sessionStorage.setItem('auto_scrolled', 'true');
+        }
+        cancelScroll();
+      }, 2200);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       const isPassed = sessionStorage.getItem('age_verified');
       if (isPassed === 'true') {
         const ageGate = document.getElementById('age-gate');
         if (ageGate) ageGate.classList.add('is-passed');
+        scheduleAutoScroll();
       }
     });
 
@@ -564,7 +592,10 @@
         if (ageGate) {
           ageGate.style.opacity = '0';
           ageGate.style.transition = 'opacity 0.3s ease';
-          setTimeout(() => { ageGate.classList.add('is-passed'); }, 300);
+          setTimeout(() => {
+            ageGate.classList.add('is-passed');
+            scheduleAutoScroll();
+          }, 300);
         }
       }
     }
