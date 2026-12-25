@@ -6,7 +6,6 @@
   <title>料金表・お見積もり | 真白よぞら</title>
   <style>
     :root {
-      /* ポートフォリオ共通カラーパレット */
       --bg-base: #fcf8fa;
       --card-bg: rgba(255, 255, 255, 0.82);
       --card-border: rgba(240, 190, 215, 0.65);
@@ -20,7 +19,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -28,7 +26,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
       line-height: 1.75;
       min-height: 100vh;
-      background: 
+      background:
         radial-gradient(circle at 10% 20%, rgba(255, 215, 230, 0.6) 0%, transparent 40%),
         radial-gradient(circle at 90% 15%, rgba(220, 215, 255, 0.55) 0%, transparent 45%),
         radial-gradient(circle at 50% 60%, rgba(255, 235, 245, 0.5) 0%, transparent 60%),
@@ -36,7 +34,7 @@
       background-attachment: fixed;
     }
 
-    /* ===== 左上固定：三本線（ハンバーガー）メニュー ===== */
+    /* ===== 左上固定：三本線メニュー ===== */
     .menu-toggle-btn {
       position: fixed;
       top: 20px;
@@ -70,16 +68,9 @@
       background: var(--accent-gradient);
       transition: all 0.3s ease;
     }
-    /* 開いている時の×アニメーション */
-    .menu-toggle-btn.is-open span:nth-child(1) {
-      transform: translateY(7.5px) rotate(45deg);
-    }
-    .menu-toggle-btn.is-open span:nth-child(2) {
-      opacity: 0;
-    }
-    .menu-toggle-btn.is-open span:nth-child(3) {
-      transform: translateY(-7.5px) rotate(-45deg);
-    }
+    .menu-toggle-btn.is-open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .menu-toggle-btn.is-open span:nth-child(2) { opacity: 0; }
+    .menu-toggle-btn.is-open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
     .nav-overlay {
       position: fixed;
@@ -91,10 +82,7 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-    .nav-overlay.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .nav-overlay.is-open { opacity: 1; pointer-events: auto; }
 
     .side-nav {
       position: fixed;
@@ -115,9 +103,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .side-nav.is-open {
-      transform: translateX(0);
-    }
+    .side-nav.is-open { transform: translateX(0); }
     .side-nav-label {
       font-size: 0.72rem;
       font-weight: 800;
@@ -244,10 +230,7 @@
       color: var(--text-sub);
     }
 
-    /* シミュレーター */
-    .form-group {
-      margin-bottom: 20px;
-    }
+    .form-group { margin-bottom: 20px; }
     label {
       display: block;
       font-weight: 700;
@@ -362,20 +345,17 @@
 </head>
 <body>
 
-<!-- 左上固定：三本線メニューボタン -->
 <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="メニューを開く" onclick="toggleSideMenu()">
   <span></span>
   <span></span>
   <span></span>
 </button>
-
-<!-- 背景暗転オーバーレイ -->
 <div class="nav-overlay" id="navOverlay" onclick="toggleSideMenu()"></div>
-
-<!-- スライドメニュー -->
 <nav class="side-nav" id="sideNav">
   <div class="side-nav-label">Menu</div>
-  <a href="index.html">🏠 ホーム（ポートフォリオ）</a>
+  <a href="index.html">🏠 TOP</a>
+  <a href="profile.html">👤 プロフィール</a>
+  <a href="works.html">📚 実績</a>
   <a href="price.html" class="is-current">💰 料金・お見積もり</a>
   <a href="terms.html">📜 利用規約</a>
   <a href="contact.html">✉️ ご依頼</a>
@@ -388,7 +368,6 @@
     <p class="lead">音声作品・ASMRシナリオ執筆の料金目安と自動計算ツールです。</p>
   </div>
 
-  <!-- 料金表 -->
   <div class="card">
     <h2>基本料金</h2>
     <table>
@@ -404,7 +383,6 @@
     <p class="note">※文字数は「セリフ本編のみ」で換算いたします（ト書き・SE指定・タイトル・キャラ紹介等は含みません）。</p>
   </div>
 
-  <!-- 割引プラン -->
   <div class="card">
     <h2>お得な割引プラン</h2>
     <div class="discount-box">
@@ -418,7 +396,6 @@
     <p class="note">※割引プランは通常シナリオ（キャラ1名）が対象となります。複数キャラの場合や併用可否については別途ご相談ください。</p>
   </div>
 
-  <!-- 見積もりシミュレーター -->
   <div class="card">
     <h2>自動お見積もりツール</h2>
 
@@ -455,7 +432,7 @@
         <button class="btn btn-primary" onclick="copyEstimate()">見積もり内容をコピー</button>
         <a href="contact.html" class="btn btn-secondary">この内容で相談する</a>
       </div>
-      <div class="copy-msg" id="copyMsg">コピーしました！DMやフォームに貼り付けてご使用ください。</div>
+      <div class="copy-msg" id="copyMsg">コピーしました！DMやメールに貼り付けてご使用ください。</div>
     </div>
   </div>
 </div>
