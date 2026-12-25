@@ -216,18 +216,18 @@
 
     .contact-main {
       text-align: center;
-      padding: 38px 28px;
+      padding: 42px 28px;
     }
     .contact-main p {
       color: var(--text-sub);
       max-width: 620px;
-      margin: 0 auto 26px;
+      margin: 0 auto 28px;
     }
 
     .btn-group {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .btn {
@@ -235,9 +235,9 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 26px;
+      padding: 14px 30px;
       border-radius: 99px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -270,8 +270,8 @@
 
     /* メールアドレス表示 */
     .email-note {
-      margin-top: 18px;
-      font-size: 0.86rem;
+      margin-top: 20px;
+      font-size: 0.88rem;
       color: var(--text-sub);
     }
     .email-note span {
@@ -359,25 +359,24 @@
   <div class="page-header">
     <span class="page-sub">Contact / Order</span>
     <h1>ご依頼・ご相談</h1>
-    <p class="lead">シナリオ執筆のご依頼・お見積もり相談はこちらからお受けしております。</p>
+    <p class="lead">シナリオ執筆のご依頼・お見積もり相談は、メールまたはXのDMよりお受けしております。</p>
   </div>
 
   <!-- メイン窓口 -->
   <div class="card contact-main">
     <span class="status-pill">ご依頼受付中</span>
     <p>
-      企画概要・ご希望文字数・ご予算感・納期など、下記の専用フォーム・X（旧Twitter）のDM・メールよりお気軽にご連絡ください。<br>
+      企画概要・ご希望文字数・ご予算感・納期など、メールまたはX（旧Twitter）のDMよりお気軽にご連絡ください。<br>
       「まだ企画が固まっていない」「プロット段階から相談したい」といったご相談も歓迎しております。
     </p>
     <div class="btn-group">
-      <a href="https://forms.gle/JpDuzSGKTtjgE37G9" target="_blank" rel="noopener" class="btn btn-primary">お仕事のご相談フォームを開く ↗</a>
+      <a href="mailto:yozora210107masiro@gmail.com?subject=%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" class="btn btn-primary">✉️ メールで相談する</a>
       <a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="btn btn-secondary">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
         </svg>
         XのDMで相談する ↗
       </a>
-      <a href="mailto:yozora210107masiro@gmail.com?subject=%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" class="btn btn-secondary">✉️ メールで相談する</a>
     </div>
     <div class="email-note">
       メール宛先：<span>yozora210107masiro@gmail.com</span>
@@ -386,9 +385,9 @@
 
   <!-- DM・メール連絡用テンプレート -->
   <div class="card">
-    <h2>DM・メールでお送りいただく際のテンプレート</h2>
+    <h2>メール・DMでお送りいただく際のテンプレート</h2>
     <p style="color: var(--text-sub); margin-bottom: 14px; font-size: 0.9rem;">
-      XのDMやメールからご連絡いただく際は、以下のテンプレートをコピーしてご活用いただけます（分かる範囲でOKです）。
+      ご連絡いただく際は、以下のテンプレートをコピーしてご活用いただけます（分かる範囲でOKです）。
     </p>
     <div class="template-box" id="contactTemplate">【ご依頼・ご相談内容】
 ・お名前（サークル名／企業名）：
@@ -403,7 +402,7 @@
     <div class="btn-group">
       <button class="btn btn-primary" onclick="copyTemplate()">テンプレートをコピー</button>
     </div>
-    <div class="copy-msg" id="copyMsg">コピーしました！DMやメールに貼り付けてご使用ください。</div>
+    <div class="copy-msg" id="copyMsg">コピーしました！メールやDMに貼り付けてご使用ください。</div>
   </div>
 
   <!-- ご依頼前の確認 -->
