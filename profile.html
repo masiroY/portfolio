@@ -1,1 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プロフィール | 真白よぞら</title>
+  <style>
+    :root {
+      --bg-base: #fcf8fa;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(240, 190, 215, 0.65);
+      --accent: #ff659c;
+      --accent-sub: #8470ff;
+      --accent-gradient: linear-gradient(135deg, #ff7ba8 0%, #a48eff 100%);
+      --text: #2f2734;
+      --text-sub: #78697f;
+      --border-color: rgba(230, 200, 220, 0.65);
+      --window-shadow: 0 10px 30px rgba(180, 140, 170, 0.15);
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.8;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255, 215, 230, 0.6) 0%, transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(220, 215, 255, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 50% 60%, rgba(255, 235, 245, 0.5) 0%, transparent 60%),
+        linear-gradient(180deg, #fff7fa 0%, #f7f1f9 50%, #f4effa 100%);
+      background-attachment: fixed;
+    }
+
+    /* ===== 左上固定：三本線メニュー ===== */
+    .menu-toggle-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 2001;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 6px 20px rgba(180, 140, 170, 0.22);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.25s ease;
+    }
+    .menu-toggle-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 101, 156, 0.28);
+    }
+    .menu-toggle-btn span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--accent-gradient);
+      transition: all 0.3s ease;
+    }
+    .menu-toggle-btn.is-open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .menu-toggle-btn.is-open span:nth-child(2) { opacity: 0; }
+    .menu-toggle-btn.is-open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 30, 48, 0.35);
+      backdrop-filter: blur(4px);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .nav-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+    .side-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 270px;
+      max-width: 82vw;
+      height: 100vh;
+      background: rgba(255, 250, 252, 0.96);
+      border-right: 1.5px solid var(--card-border);
+      box-shadow: 8px 0 32px rgba(140, 100, 130, 0.18);
+      backdrop-filter: blur(16px);
+      z-index: 2000;
+      padding: 88px 22px 30px;
+      transform: translateX(-105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .side-nav.is-open { transform: translateX(0); }
+    .side-nav-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin: 0 0 8px 10px;
+    }
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(240, 190, 215, 0.45);
+      transition: all 0.2s ease;
+    }
+    .side-nav a:hover,
+    .side-nav a.is-current {
+      background: var(--accent-gradient);
+      color: #fff;
+      border-color: transparent;
+      transform: translateX(4px);
+      box-shadow: 0 4px 14px rgba(255, 101, 156, 0.3);
+    }
+
+    /* ===== コンテンツ本体 ===== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 88px 20px 60px;
+    }
+    .page-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .page-sub {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #3d2345;
+      margin-bottom: 10px;
+    }
+    .lead {
+      color: var(--text-sub);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--window-shadow);
+      backdrop-filter: blur(12px);
+    }
+    .author-title {
+      font-size: 0.86rem;
+      color: var(--accent-sub);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .profile-name {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #3d2345;
+      margin-bottom: 16px;
+    }
+    .profile-text {
+      color: var(--text-sub);
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+    .profile-text strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: var(--window-shadow);
+      backdrop-filter: blur(10px);
+    }
+    .stat-num {
+      font-size: 2.1rem;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #3b2844;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .feature-item {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(240, 190, 215, 0.55);
+      border-radius: 14px;
+      padding: 22px 20px;
+    }
+    .feature-item h3 {
+      font-size: 1.05rem;
+      color: #492b52;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feature-item p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.75;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .genre-tag {
+      background: #ffffff;
+      border: 1px solid rgba(255, 120, 170, 0.35);
+      color: #55395a;
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(255, 150, 190, 0.12);
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 99px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      font-family: inherit;
+      transition: all 0.22s ease;
+    }
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(255, 101, 156, 0.35);
+    }
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(255, 101, 156, 0.5);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: #55445e;
+      border: 1.5px solid var(--border-color);
+      box-shadow: 0 2px 8px rgba(120, 90, 130, 0.08);
+    }
+    .btn-secondary:hover {
+      background: #faf4f8;
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px 50px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+  </style>
+</head>
+<body>
+
+<button class="menu-toggle-btn" id="menuToggleBtn" aria-label="メニューを開く" onclick="toggleSideMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+<div class="nav-overlay" id="navOverlay" onclick="toggleSideMenu()"></div>
+<nav class="side-nav" id="sideNav">
+  <div class="side-nav-label">Menu</div>
+  <a href="index.html">🏠 TOP</a>
+  <a href="profile.html" class="is-current">👤 プロフィール</a>
+  <a href="works.html">📚 実績</a>
+  <a href="price.html">💰 料金・お見積もり</a>
+  <a href="terms.html">📜 利用規約</a>
+  <a href="contact.html">✉️ ご依頼</a>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <span class="page-sub">Profile</span>
+    <h1>プロフィール</h1>
+    <p class="lead">シナリオライター・真白よぞらの自己紹介と執筆スタイルについて。</p>
+  </div>
+
+  <div class="card">
+    <div class="author-title">Scenario Writer / シナリオライター</div>
+    <div class="profile-name">真白よぞら</div>
+    <p class="profile-text">
+      音声作品・ASMR・各種メディア向けのシナリオを執筆しています。<br><br>
+      同人サークル「宵之世舎」での音声作品ディレクション・運営経験を活かし、全体の制作フローを見据えた進行・台本設計が可能です。<br><br>
+      キャラクターの感情とフェチへの解像度を追求し、<strong>「声優様が最も演じやすく、リスナーが深く没入できるシナリオ」</strong>をお届けします。
+    </p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">DLsite音声作品 執筆実績</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">Direction</div>
+      <div class="stat-label">サークル運営・音声制作ディレクション経験</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">Full</div>
+      <div class="stat-label">企画・プロットから校正まで一貫対応</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>執筆のこだわり</h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h3>🎙️ 声優様が演じやすいト書き・演技指示</h3>
+        <p>演じやすさを意識し、距離感や息遣い、立ち位置やシチュエーションまで具体的かつ分かりやすく記載することを意識。演者様の魅力をお借りし、作品全体の圧倒的没入感をお届けします。</p>
+      </div>
+      <div class="feature-item">
+        <h3>💖 フェチ・性癖への高い解像度</h3>
+        <p>「どこで最も興奮するか」「どう崩れ落ちていくか」など、リスナーの心理に寄り添った繊細な心理描写とシチュエーション構築を徹底。性癖のツボを外さないシナリオを追求します。</p>
+      </div>
+      <div class="feature-item">
+        <h3>🤝 音声制作の流れを理解した柔軟な対応</h3>
+        <p>サークル運営・ディレクション経験があるため、イラスト発注や音声編集、トラック分けなどの制作工程を考慮した台本作りと、スムーズなコミュニケーションが可能です。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>得意なジャンル・シチュエーション</h2>
+    <p style="color: var(--text-sub); font-size: 0.92rem;">幅広いシチュエーションに対応可能です。特に以下の属性・展開で多くのご支持をいただいています。</p>
+    <div class="tag-cloud">
+      <span class="genre-tag">純愛・甘々イチャラブ</span>
+      <span class="genre-tag">オホ声・メス堕ち</span>
+      <span class="genre-tag">包容力のあるお姉さん</span>
+      <span class="genre-tag">至近距離の囁き・ASMR特化</span>
+      <span class="genre-tag">テンポの良いコメディ展開</span>
+      <span class="genre-tag">理解らせ・背徳感</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>対応業務範囲</h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h3>💡 企画立案・プロット作成</h3>
+        <p>「こういうフェチの作品を作りたい」「キャスト様の声質に合わせた企画にしたい」など、大まかなアイデアからの企画構成・プロット作成をお引き受けします。</p>
+      </div>
+      <div class="feature-item">
+        <h3>✍️ シナリオ本文執筆</h3>
+        <p>音声作品（ASMR・バイノーラル）、ゲーム、同人漫画などの本稿執筆。長編からショートコンテンツまで尺や文字数に合わせて対応可能です。</p>
+      </div>
+      <div class="feature-item">
+        <h3>🔍 校正・ディレクション協力</h3>
+        <p>既存シナリオの推敲・ト書き修正はもちろん、制作全体の尺配分や音声化を見据えた仕様相談など、ディレクション目線でのサポートも承ります。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <a href="works.html" class="btn btn-secondary">制作実績を見る</a>
+    <a href="price.html" class="btn btn-secondary">料金・お見積もり</a>
+    <a href="contact.html" class="btn btn-primary">ご依頼・ご相談</a>
+  </div>
+</div>
+
+<footer>
+  &copy; 真白よぞら / 宵之世舎
+</footer>
+
+<script>
+  function toggleSideMenu() {
+    document.getElementById('menuToggleBtn').classList.toggle('is-open');
+    document.getElementById('sideNav').classList.toggle('is-open');
+    document.getElementById('navOverlay').classList.toggle('is-open');
+  }
+</script>
+
+</body>
+</html>
