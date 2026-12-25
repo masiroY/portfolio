@@ -28,6 +28,7 @@
       --text-sub: #78697f;
       --border-color: rgba(230, 200, 220, 0.65);
       --window-shadow: 0 10px 30px rgba(180, 140, 170, 0.15);
+      --sidebar-width: 240px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,7 +47,7 @@
       background-attachment: fixed;
     }
 
-    /* ===== 左上固定：三本線メニュー ===== */
+    /* ===== 左サイドメニュー（スマホ用デフォルト：スライド式） ===== */
     .menu-toggle-btn {
       position: fixed;
       top: 20px;
@@ -147,6 +148,24 @@
       box-shadow: 0 4px 14px rgba(255, 101, 156, 0.3);
     }
 
+    /* ===== PC表示（画面幅 900px 以上）：左サイドバーを常時表示 ===== */
+    @media (min-width: 900px) {
+      .menu-toggle-btn,
+      .nav-overlay {
+        display: none;
+      }
+      .side-nav {
+        width: var(--sidebar-width);
+        transform: translateX(0);
+        padding: 40px 20px 30px;
+        box-shadow: 4px 0 24px rgba(160, 120, 150, 0.1);
+        background: rgba(255, 250, 252, 0.85);
+      }
+      .main-content {
+        margin-left: var(--sidebar-width);
+      }
+    }
+
     /* ===== 18禁年齢確認モーダル ===== */
     .age-gate-overlay {
       position: fixed;
@@ -241,6 +260,7 @@
     }
     .hero-logo {
       width: min(680px, 88vw);
+      max-width: 100%;
       height: auto;
       display: block;
       mix-blend-mode: multiply;
@@ -250,9 +270,9 @@
 
     /* ===== 下部コンテンツ本体 ===== */
     .container {
-      max-width: 960px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 40px 20px 60px;
+      padding: 60px 24px 60px;
     }
 
     /* セクション見出し（英語を小さく枠内に収納） */
@@ -292,7 +312,7 @@
       padding: 22px 24px;
       box-shadow: var(--window-shadow);
       backdrop-filter: blur(12px);
-      margin-bottom: 42px;
+      margin-bottom: 48px;
     }
     .news-list {
       list-style: none;
@@ -328,58 +348,6 @@
       font-weight: 500;
     }
 
-    /* サイトメニュー（リンクカード） */
-    .nav-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      margin-bottom: 42px;
-    }
-    .nav-card {
-      background: var(--card-bg);
-      border: 1.5px solid var(--card-border);
-      border-radius: 18px;
-      padding: 24px 20px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: var(--window-shadow);
-      backdrop-filter: blur(12px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: all 0.25s ease;
-    }
-    .nav-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(255, 101, 156, 0.22);
-    }
-    .nav-card .icon {
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-    }
-    .nav-card .title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #3d2345;
-      margin-bottom: 4px;
-    }
-    .nav-card .desc {
-      font-size: 0.84rem;
-      color: var(--text-sub);
-    }
-    .nav-card.is-accent {
-      background: var(--accent-gradient);
-      border-color: transparent;
-      color: #ffffff;
-    }
-    .nav-card.is-accent .title,
-    .nav-card.is-accent .desc {
-      color: #ffffff;
-    }
-    .nav-card.is-accent .desc { opacity: 0.92; }
-
     /* 外部リンクボタン（四角形） */
     .ext-links {
       display: flex;
@@ -413,7 +381,7 @@
 
     footer {
       text-align: center;
-      padding: 36px 20px 40px;
+      padding: 36px 20px 44px;
       font-size: 0.85rem;
       color: var(--text-sub);
     }
@@ -421,13 +389,15 @@
 </head>
 <body>
 
-  <!-- 左上固定：三本線メニュー -->
+  <!-- 左上固定：三本線メニュー（スマホのみ表示） -->
   <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="メニューを開く" onclick="toggleSideMenu()">
     <span></span>
     <span></span>
     <span></span>
   </button>
   <div class="nav-overlay" id="navOverlay" onclick="toggleSideMenu()"></div>
+
+  <!-- 左サイドメニュー（PCでは常時表示／スマホではスライド表示） -->
   <nav class="side-nav" id="sideNav">
     <div class="side-nav-label">Menu</div>
     <a href="index.html" class="is-current">🏠 TOP</a>
@@ -454,93 +424,61 @@
     </div>
   </div>
 
-  <!-- ファーストビュー：ロゴ全面表示 -->
-  <section class="hero-screen">
-    <img src="真白よぞらロゴ.png" alt="MASIRO YOZORA" class="hero-logo">
-  </section>
+  <!-- メインエリア（PC時はサイドバーの右側に配置） -->
+  <main class="main-content">
+    <!-- ファーストビュー：ロゴ全面表示 -->
+    <section class="hero-screen">
+      <img src="真白よぞらロゴ.png" alt="MASIRO YOZORA" class="hero-logo">
+    </section>
 
-  <!-- スクロール後のコンテンツ -->
-  <div class="container" id="news">
-    <!-- お知らせ -->
-    <div class="section-title">
-      <h2>
-        <span class="en">News</span>
-        <span>お知らせ</span>
-      </h2>
-    </div>
-    <div class="news-card">
-      <ul class="news-list">
-        <li class="news-item">
-          <span class="news-tag">お知らせ</span>
-          <span class="news-date">2026.12</span>
-          <span class="news-text">ポートフォリオサイトをリニューアルしました（料金・自動見積もりツール・利用規約ページを追加）</span>
-        </li>
-        <li class="news-item">
-          <span class="news-tag">受付状況</span>
-          <span class="news-date">2026.12</span>
-          <span class="news-text">現在、新規シナリオ執筆のご相談を受け付けております</span>
-        </li>
-      </ul>
-    </div>
+    <!-- スクロール後のコンテンツ -->
+    <div class="container" id="news">
+      <!-- お知らせ -->
+      <div class="section-title">
+        <h2>
+          <span class="en">News</span>
+          <span>お知らせ</span>
+        </h2>
+      </div>
+      <div class="news-card">
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-tag">お知らせ</span>
+            <span class="news-date">2026.12</span>
+            <span class="news-text">ポートフォリオサイトをリニューアルしました（料金・自動見積もりツール・利用規約ページを追加）</span>
+          </li>
+          <li class="news-item">
+            <span class="news-tag">受付状況</span>
+            <span class="news-date">2026.12</span>
+            <span class="news-text">現在、新規シナリオ執筆のご相談を受け付けております</span>
+          </li>
+        </ul>
+      </div>
 
-    <!-- 各ページへのリンクカード -->
-    <div class="section-title">
-      <h2>
-        <span class="en">Contents</span>
-        <span>コンテンツ</span>
-      </h2>
-    </div>
-    <div class="nav-cards">
-      <a href="profile.html" class="nav-card">
-        <span class="icon">👤</span>
-        <span class="title">プロフィール</span>
-        <span class="desc">執筆のこだわり・得意ジャンル・対応業務</span>
-      </a>
-      <a href="works.html" class="nav-card">
-        <span class="icon">📚</span>
-        <span class="title">実績</span>
-        <span class="desc">DLsite音声作品 52件・その他の執筆実績</span>
-      </a>
-      <a href="price.html" class="nav-card">
-        <span class="icon">💰</span>
-        <span class="title">料金・お見積もり</span>
-        <span class="desc">料金表・割引プラン・自動見積もりツール</span>
-      </a>
-      <a href="terms.html" class="nav-card">
-        <span class="icon">📜</span>
-        <span class="title">利用規約</span>
-        <span class="desc">文字数換算・リテイク・キャンセル規定</span>
-      </a>
-      <a href="contact.html" class="nav-card is-accent">
-        <span class="icon">✉️</span>
-        <span class="title">ご依頼・ご相談</span>
-        <span class="desc">メール・XのDMからお気軽にどうぞ</span>
-      </a>
+      <!-- 外部リンク -->
+      <div class="section-title">
+        <h2>
+          <span class="en">Links</span>
+          <span>外部リンク</span>
+        </h2>
+      </div>
+      <div class="ext-links">
+        <a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          X（@yozora_40）↗
+        </a>
+        <a href="https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG01045888.html" target="_blank" rel="noopener" class="btn">
+          🎧 運営サークル「宵之世舎」DLsite ↗
+        </a>
+      </div>
     </div>
 
-    <!-- 外部リンク -->
-    <div class="section-title">
-      <h2>
-        <span class="en">Links</span>
-        <span>外部リンク</span>
-      </h2>
-    </div>
-    <div class="ext-links">
-      <a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-        </svg>
-        X（@yozora_40）↗
-      </a>
-      <a href="https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG01045888.html" target="_blank" rel="noopener" class="btn">
-        🎧 運営サークル「宵之世舎」DLsite ↗
-      </a>
-    </div>
-  </div>
-
-  <footer>
-    &copy; 真白よぞら / 宵之世舎
-  </footer>
+    <footer>
+      &copy; 真白よぞら / 宵之世舎
+    </footer>
+  </main>
 
   <script>
     function toggleSideMenu() {
@@ -549,30 +487,68 @@
       document.getElementById('navOverlay').classList.toggle('is-open');
     }
 
+    // ゆっくり柔らかくスムーズにスクロールする関数（easeInOutCubic）
+    function smoothScrollTo(targetY, duration = 1600) {
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      let startTime = null;
+      let cancelled = false;
+
+      const cancel = () => {
+        cancelled = true;
+        window.removeEventListener('wheel', cancel);
+        window.removeEventListener('touchmove', cancel);
+      };
+      window.addEventListener('wheel', cancel, { passive: true });
+      window.addEventListener('touchmove', cancel, { passive: true });
+
+      function step(currentTime) {
+        if (cancelled) return;
+        if (startTime === null) startTime = currentTime;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // 最初ゆっくり → 中盤スムーズ → 最後ふわっと減速
+        const ease = progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        window.scrollTo(0, startY + distance * ease);
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          cancel();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
     // 自動スクロールの予約（初回のみ・約2.2秒後）
     let autoScrollTimer = null;
     function scheduleAutoScroll() {
       if (sessionStorage.getItem('auto_scrolled') === 'true') return;
 
-      const cancelScroll = () => {
+      const cancelTimer = () => {
         if (autoScrollTimer) {
           clearTimeout(autoScrollTimer);
           autoScrollTimer = null;
         }
-        window.removeEventListener('wheel', cancelScroll);
-        window.removeEventListener('touchmove', cancelScroll);
+        window.removeEventListener('wheel', cancelTimer);
+        window.removeEventListener('touchmove', cancelTimer);
       };
 
-      window.addEventListener('wheel', cancelScroll, { passive: true });
-      window.addEventListener('touchmove', cancelScroll, { passive: true });
+      window.addEventListener('wheel', cancelTimer, { passive: true });
+      window.addEventListener('touchmove', cancelTimer, { passive: true });
 
       autoScrollTimer = setTimeout(() => {
         const newsEl = document.getElementById('news');
         if (newsEl && window.scrollY < 50) {
-          newsEl.scrollIntoView({ behavior: 'smooth' });
+          const targetY = newsEl.getBoundingClientRect().top + window.scrollY - 20;
+          smoothScrollTo(targetY, 1600); // ← 1600（1.6秒）を大きくするとさらにゆっくりになる
           sessionStorage.setItem('auto_scrolled', 'true');
         }
-        cancelScroll();
+        cancelTimer();
       }, 2200);
     }
 
