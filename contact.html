@@ -6,7 +6,6 @@
   <title>ご依頼・ご相談 | 真白よぞら</title>
   <style>
     :root {
-      /* ポートフォリオ共通カラーパレット */
       --bg-base: #fcf8fa;
       --card-bg: rgba(255, 255, 255, 0.82);
       --card-border: rgba(240, 190, 215, 0.65);
@@ -20,7 +19,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -28,7 +26,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
       line-height: 1.8;
       min-height: 100vh;
-      background: 
+      background:
         radial-gradient(circle at 10% 20%, rgba(255, 215, 230, 0.6) 0%, transparent 40%),
         radial-gradient(circle at 90% 15%, rgba(220, 215, 255, 0.55) 0%, transparent 45%),
         radial-gradient(circle at 50% 60%, rgba(255, 235, 245, 0.5) 0%, transparent 60%),
@@ -36,7 +34,7 @@
       background-attachment: fixed;
     }
 
-    /* ===== 左上固定：三本線（ハンバーガー）メニュー ===== */
+    /* ===== 左上固定：三本線メニュー ===== */
     .menu-toggle-btn {
       position: fixed;
       top: 20px;
@@ -70,15 +68,9 @@
       background: var(--accent-gradient);
       transition: all 0.3s ease;
     }
-    .menu-toggle-btn.is-open span:nth-child(1) {
-      transform: translateY(7.5px) rotate(45deg);
-    }
-    .menu-toggle-btn.is-open span:nth-child(2) {
-      opacity: 0;
-    }
-    .menu-toggle-btn.is-open span:nth-child(3) {
-      transform: translateY(-7.5px) rotate(-45deg);
-    }
+    .menu-toggle-btn.is-open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .menu-toggle-btn.is-open span:nth-child(2) { opacity: 0; }
+    .menu-toggle-btn.is-open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
     .nav-overlay {
       position: fixed;
@@ -90,10 +82,7 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-    .nav-overlay.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .nav-overlay.is-open { opacity: 1; pointer-events: auto; }
 
     .side-nav {
       position: fixed;
@@ -114,9 +103,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .side-nav.is-open {
-      transform: translateX(0);
-    }
+    .side-nav.is-open { transform: translateX(0); }
     .side-nav-label {
       font-size: 0.72rem;
       font-weight: 800;
@@ -199,9 +186,7 @@
       font-size: 0.95rem;
       color: var(--text);
     }
-    p + p {
-      margin-top: 8px;
-    }
+    p + p { margin-top: 8px; }
     .status-pill {
       display: inline-block;
       font-size: 0.82rem;
@@ -268,7 +253,6 @@
       transform: translateY(-2px);
     }
 
-    /* メールアドレス表示 */
     .email-note {
       margin-top: 20px;
       font-size: 0.88rem;
@@ -280,7 +264,6 @@
       font-weight: 600;
     }
 
-    /* テンプレート表示枠 */
     .template-box {
       background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--card-border);
@@ -322,9 +305,7 @@
       font-weight: 700;
       text-decoration: none;
     }
-    .check-list a:hover {
-      text-decoration: underline;
-    }
+    .check-list a:hover { text-decoration: underline; }
 
     footer {
       text-align: center;
@@ -336,20 +317,17 @@
 </head>
 <body>
 
-<!-- 左上固定：三本線メニューボタン -->
 <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="メニューを開く" onclick="toggleSideMenu()">
   <span></span>
   <span></span>
   <span></span>
 </button>
-
-<!-- 背景暗転オーバーレイ -->
 <div class="nav-overlay" id="navOverlay" onclick="toggleSideMenu()"></div>
-
-<!-- スライドメニュー -->
 <nav class="side-nav" id="sideNav">
   <div class="side-nav-label">Menu</div>
-  <a href="index.html">🏠 ホーム（ポートフォリオ）</a>
+  <a href="index.html">🏠 TOP</a>
+  <a href="profile.html">👤 プロフィール</a>
+  <a href="works.html">📚 実績</a>
   <a href="price.html">💰 料金・お見積もり</a>
   <a href="terms.html">📜 利用規約</a>
   <a href="contact.html" class="is-current">✉️ ご依頼</a>
@@ -362,7 +340,6 @@
     <p class="lead">シナリオ執筆のご依頼・お見積もり相談は、メールまたはXのDMよりお受けしております。</p>
   </div>
 
-  <!-- メイン窓口 -->
   <div class="card contact-main">
     <span class="status-pill">ご依頼受付中</span>
     <p>
@@ -383,7 +360,6 @@
     </div>
   </div>
 
-  <!-- DM・メール連絡用テンプレート -->
   <div class="card">
     <h2>メール・DMでお送りいただく際のテンプレート</h2>
     <p style="color: var(--text-sub); margin-bottom: 14px; font-size: 0.9rem;">
@@ -405,7 +381,6 @@
     <div class="copy-msg" id="copyMsg">コピーしました！メールやDMに貼り付けてご使用ください。</div>
   </div>
 
-  <!-- ご依頼前の確認 -->
   <div class="card">
     <h2>ご依頼前のご確認事項</h2>
     <ul class="check-list">
