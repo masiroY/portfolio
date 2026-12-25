@@ -255,29 +255,33 @@
       padding: 40px 20px 60px;
     }
 
-    /* セクション見出し */
+    /* セクション見出し（英語を小さく枠内に収納） */
     .section-title {
       text-align: center;
       margin-bottom: 20px;
     }
-    .section-title .en {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      color: var(--accent-sub);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
     .section-title h2 {
-      display: inline-block;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #ffffff;
-      background: var(--accent-gradient);
-      padding: 6px 26px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 168px;
+      padding: 9px 30px 10px;
       border-radius: 99px;
+      background: var(--accent-gradient);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.25;
       box-shadow: 0 4px 14px rgba(255, 101, 156, 0.3);
+    }
+    .section-title .en {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 1px;
     }
 
     /* お知らせ欄 */
@@ -459,8 +463,10 @@
   <div class="container" id="news">
     <!-- お知らせ -->
     <div class="section-title">
-      <span class="en">News</span>
-      <h2>お知らせ</h2>
+      <h2>
+        <span class="en">News</span>
+        <span>お知らせ</span>
+      </h2>
     </div>
     <div class="news-card">
       <ul class="news-list">
@@ -479,8 +485,10 @@
 
     <!-- 各ページへのリンクカード -->
     <div class="section-title">
-      <span class="en">Contents</span>
-      <h2>コンテンツ</h2>
+      <h2>
+        <span class="en">Contents</span>
+        <span>コンテンツ</span>
+      </h2>
     </div>
     <div class="nav-cards">
       <a href="profile.html" class="nav-card">
@@ -512,8 +520,10 @@
 
     <!-- 外部リンク -->
     <div class="section-title">
-      <span class="en">Links</span>
-      <h2>外部リンク</h2>
+      <h2>
+        <span class="en">Links</span>
+        <span>外部リンク</span>
+      </h2>
     </div>
     <div class="ext-links">
       <a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="btn">
