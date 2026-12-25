@@ -230,47 +230,20 @@
 
     /* ===== ファーストビュー：ロゴ全面表示 ===== */
     .hero-screen {
-      min-height: 100vh;
+      height: 100vh;
       width: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
-      padding: 60px 24px 80px;
+      padding: 0 24px;
     }
     .hero-logo {
-      width: min(680px, 90vw);
+      width: min(680px, 88vw);
       height: auto;
       display: block;
       mix-blend-mode: multiply;
       user-select: none;
-    }
-    .scroll-hint {
-      position: absolute;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: var(--accent-sub);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      opacity: 0.85;
-      transition: opacity 0.2s;
-    }
-    .scroll-hint:hover { opacity: 1; }
-    .scroll-hint .arrow {
-      font-size: 1rem;
-      animation: bounceDown 1.8s infinite ease-in-out;
-    }
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
+      transform: translateY(-4%);
     }
 
     /* ===== 下部コンテンツ本体 ===== */
@@ -478,10 +451,6 @@
   <!-- ファーストビュー：ロゴ全面表示 -->
   <section class="hero-screen">
     <img src="真白よぞらロゴ.png" alt="MASIRO YOZORA" class="hero-logo">
-    <a href="#news" class="scroll-hint">
-      <span>SCROLL</span>
-      <span class="arrow">↓</span>
-    </a>
   </section>
 
   <!-- スクロール後のコンテンツ -->
